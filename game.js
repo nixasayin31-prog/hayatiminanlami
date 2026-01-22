@@ -5,6 +5,7 @@ function showPage(pageId) {
     if(pageId === 'game') startQuiz();
 }
 
+// Kalpler
 function createHeart() {
     const heart = document.createElement('div');
     heart.className = 'heart';
@@ -17,22 +18,27 @@ function createHeart() {
 }
 setInterval(createHeart, 500);
 
+// --- 5 SORULUK AŞK TESTİ ---
 const questions = [
-    { q: "En sevdiğim yemek nedir?", a: ["Hamburger", "Pilav", "Pizza", "Makarna"], c: 1 },
-    { q: "En sevdiğim aktivite?", a: ["Oyun", "Dışarı çıkmak", "Seninle vakit geçirmek", "Uyumak"], c: 2 },
-    { q: "Ben olsam hangisi?", a: ["Araba", "Bilgisayar", "Motor", "Tekne"], c: 2 }
+    { q: "En sevdiğim yemek hangisidir?", a: ["Hamburger", "Pilav", "Pizza", "Makarna"], c: 3 },
+    { q: "Seninle en çok yapmayı sevdiğim aktivite?", a: ["Dışarı çıkmak", "Seninle vakit geçirmek", "Film izlemek", "Oyun oynamak"], c: 1 },
+    { q: "Benim doğum günüm tam olarak ne zaman?", a: ["1 Mayıs", "2 Mayıs", "3 Mayıs", "4 Mayıs"], c: 1 },
+    { q: "Gelecekte en büyük hayalim nedir?", a: ["Zengin olmak", "Seninle mutlu bir yuva", "Dünya turu", "Kariyer yapmak"], c: 1 },
+    { q: "Hangi aracı daha çok severim?", a: ["Lüks Araba", "Bilgisayar", "Hızlı Motor", "Yat"], c: 2 }
 ];
 
 let curQ = 0, score = 0;
+
 function startQuiz() {
     curQ = 0; score = 0;
     document.getElementById('quiz-container').style.display = 'block';
     document.getElementById('quiz-result').style.display = 'none';
     loadQ();
 }
+
 function loadQ() {
     const q = questions[curQ];
-    document.getElementById('question-text').innerText = q.q;
+    document.getElementById('question-text').innerText = `${curQ + 1}. ${q.q}`;
     const div = document.getElementById('options-buttons');
     div.innerHTML = '';
     q.a.forEach((opt, i) => {
@@ -43,12 +49,16 @@ function loadQ() {
             if(i === q.c) score++;
             curQ++;
             if(curQ < questions.length) loadQ();
-            else {
-                document.getElementById('quiz-container').style.display = 'none';
-                document.getElementById('quiz-result').style.display = 'block';
-                document.getElementById('result-score').innerText = `Skor: ${score}/${questions.length}`;
-            }
+            else finishQuiz();
         };
         div.appendChild(btn);
     });
+}
+
+function finishQuiz() {
+    document.getElementById('quiz-container').style.display = 'none';
+    const res = document.getElementById('quiz-result');
+    res.style.display = 'block';
+    document.getElementById('result-score').innerText = `Skorun: ${score} / ${questions.length}`;
+    document.getElementById('result-message').innerText = score === 5 ? "Vay canına! Beni benden daha iyi tanıyorsun Nisa'm. Seni çok seviyorum! ❤️" : "Beni tanıdığını biliyorum, kalbin bende olduğu sürece gerisi önemli değil! ❤️";
 }
