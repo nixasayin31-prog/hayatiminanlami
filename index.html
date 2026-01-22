@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sadece Senin İçin Nisa'm ❤️</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div id="bg-animation"></div>
+
+    <section id="home" class="page active">
+        <header>
+            <h1>Kalbimden Geçenler ❤️</h1>
+            <p class="subtitle">Senin için hazırladığım küçük dünyaya hoş geldin Nisa'm...</p>
+        </header>
+        
+        <div class="menu-grid">
+            <div class="card" onclick="showPage('story1')"><span class="num">01</span><h3>İlk Merhaba</h3><p>Her şeyin başladığı an.</p></div>
+            <div class="card" onclick="showPage('story2')"><span class="num">02</span><h3>Varlığının Hediyesi</h3><p>Dünyamı güzelleştiren mucizem.</p></div>
+            <div class="card" onclick="showPage('story3')"><span class="num">03</span><h3>Bizim Geleceğimiz</h3><p>Hayallerimin başladığı yer...</p></div>
+            <div class="card spec" onclick="showPage('story4')"><span class="num">04</span><h3>Sadece Biz</h3><p>O özel mesaj...</p></div>
+            <div class="card pet-card" onclick="showPage('pet-page')" style="background: #ff85a1; color: white;">
+                <span class="num">05</span>
+                <h3 style="color: white;">Minik Dostun 🐾</h3>
+                <p>Kuyruğunu sallayarak seni bekliyor!</p>
+            </div>
+            <div class="card game-card" onclick="showPage('game')"><h3>Aşk Testi 🎮</h3><p>Beni ne kadar tanıyorsun?</p></div>
+        </div>
+    </section>
+
+    <section id="story1" class="page"><div class="content-box"><h2>İlk Merhaba</h2><p>Seninle tanıştığım o ilk an, dünyamın ekseninin kaydığını hissetmiştim. Sen, hayatımın en güzel "iyi ki"sisin.</p><button class="back-btn" onclick="showPage('home')">← Geri Dön</button></div></section>
+    
+    <section id="story2" class="page"><div class="content-box"><h2>Varlığının Hediyesi</h2><p>Seni sevmek, her sabah daha iyi bir insan olma çabası benim için. Varlığın, bana verilmiş en güzel hediye Nisa'm.</p><button class="back-btn" onclick="showPage('home')">← Geri Dön</button></div></section>
+    
+    <section id="story3" class="page"><div class="content-box"><h2>Bizim Geleceğimiz</h2><p>Geleceğe baktığımda gördüğüm tek manzara sensin. El ele yürüyeceğimiz yollar, birlikte kuracağımız hayaller...</p><button class="back-btn" onclick="showPage('home')">← Geri Dön</button></div></section>
+
+    <section id="story4" class="page">
+        <div class="content-box">
+            <h2>Bu Hayatta Bir Şansım Varsa O Da Sensin</h2>
+            <p>Seninle ilk tanıştığımda böylesine güzel bir ilişki içinde olacağımı asla tahmin etmezdim. Her şey çok sıradan başladı ama sen bana o kadar da sıradan olmadığını, hayatta her zaman iyi şeyler olabileceğini gösterdin. Hayatta her ne kadar kötü şey olursa olsun bana umutla bakmayı öğrettin. Bildiğim her şeyi yeniden doğrusunu gösterdin. Bu hayatta bir şansım varsa o da sensin Nİsa'm. Seni çok seviyorum. Umarım bu yaptığımı beğenirsin. Umarım mutlu olursun. Birlikte koca bir ömür geçirmemiz dileğiyle &lt;3.</p>
+            <button class="back-btn" onclick="showPage('home')">← Geri Dön</button>
+        </div>
+    </section>
+
+    <section id="pet-page" class="page">
+        <div class="content-box" style="text-align: center;">
+            <h2>Senin Minik Kedin 🐾</h2>
+            <p>Nisa, biliyorum çok istiyorsun... Şimdilik bu minik dostumuz seni beklesin!</p>
+            
+            <div class="cat-wrapper">
+                <div class="cat">
+                    <div class="cat-ear-l"></div>
+                    <div class="cat-ear-r"></div>
+                    <div class="cat-head">
+                        <div class="cat-eye-l"></div>
+                        <div class="cat-eye-r"></div>
+                        <div class="cat-nose"></div>
+                    </div>
+                    <div class="cat-body"></div>
+                    <div class="cat-tail"></div>
+                </div>
+            </div>
+
+            <p style="margin-top: 20px;"><em>Gözlerini kırpıyor ve senin için kuyruk sallıyor!</em></p>
+            <button class="back-btn" onclick="showPage('home')">← Geri Dön</button>
+        </div>
+    </section>
+
+    <section id="game" class="page">
+        <div class="content-box">
+            <h2>Aşk Testi</h2>
+            <div id="quiz-container"><p id="question-text" style="font-weight:bold;"></p><div id="options-buttons"></div></div>
+            <div id="quiz-result" style="display:none; text-align: center;"><h3 id="result-score"></h3><p id="result-message"></p><button class="back-btn" onclick="showPage('home')">Menüye Dön</button></div>
+        </div>
+    </section>
+
+    <script src="game.js"></script>
+</body>
+</html>
