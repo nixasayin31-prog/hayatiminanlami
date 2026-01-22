@@ -1,64 +1,83 @@
-function showPage(pageId) {
-    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-    document.getElementById(pageId).classList.add('active');
-    window.scrollTo(0, 0);
-    if(pageId === 'game') startQuiz();
-}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sadece Senin İçin Nisa'm ❤️</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+</head>
+<body>
 
-// Kalpler
-function createHeart() {
-    const heart = document.createElement('div');
-    heart.className = 'heart';
-    heart.innerHTML = '❤️';
-    heart.style.left = Math.random() * 100 + 'vw';
-    heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
-    heart.style.animationDuration = (Math.random() * 3 + 5) + 's';
-    document.getElementById('bg-animation').appendChild(heart);
-    setTimeout(() => heart.remove(), 7000);
-}
-setInterval(createHeart, 500);
+    <div id="bg-animation"></div>
 
-// --- 5 SORULUK AŞK TESTİ ---
-const questions = [
-    { q: "En sevdiğim yemek hangisidir?", a: ["Hamburger", "Pilav", "Pizza", "Makarna"], c: 3 },
-    { q: "Seninle en çok yapmayı sevdiğim aktivite?", a: ["Dışarı çıkmak", "Seninle vakit geçirmek", "Film izlemek", "Oyun oynamak"], c: 1 },
-    { q: "Benim doğum günüm tam olarak ne zaman?", a: ["1 Mayıs", "2 Mayıs", "3 Mayıs", "4 Mayıs"], c: 1 },
-    { q: "Gelecekte en büyük hayalim nedir?", a: ["Zengin olmak", "Seninle mutlu bir yuva", "Dünya turu", "Kariyer yapmak"], c: 1 },
-    { q: "Hangi aracı daha çok severim?", a: ["Lüks Araba", "Bilgisayar", "Hızlı Motor", "Yat"], c: 2 }
-];
+    <section id="home" class="page active">
+        <header>
+            <h1>Kalbimden Geçenler ❤️</h1>
+            <p class="subtitle">Hoş geldin Nisa'm, senin için hazırladığım küçük dünyaya...</p>
+        </header>
+        
+        <div class="menu-grid">
+            <div class="card" onclick="showPage('story1')"><span class="num">01</span><h3>İlk Merhaba</h3><p>Her şeyin başladığı o mucizevi an.</p></div>
+            <div class="card" onclick="showPage('story2')"><span class="num">02</span><h3>Varlığının Hediyesi</h3><p>Dünyamı güzelleştiren mucizem.</p></div>
+            <div class="card" onclick="showPage('story3')"><span class="num">03</span><h3>Bizim Geleceğimiz</h3><p>Hayallerimin başladığı yer...</p></div>
+            <div class="card spec" onclick="showPage('story4')" style="border: 2px solid #ff85a1;">
+                <span class="num">04</span>
+                <h3>Sadece Biz</h3>
+                <p>Tanıştığımızdan bugüne özel mesajım...</p>
+            </div>
+            <div class="card pet-card" onclick="showPage('pet-page')" style="background: #ff85a1; color: white;">
+                <span class="num">05</span>
+                <h3 style="color: white;">Minik Dostun 🐾</h3>
+                <p>Kuyruğunu sallayarak seni bekliyor!</p>
+            </div>
+            <div class="card game-card" onclick="showPage('game')"><h3>Aşk Testi 🎮</h3><p>Beni ne kadar tanıyorsun?</p></div>
+        </div>
+    </section>
 
-let curQ = 0, score = 0;
+    <section id="story1" class="page"><div class="content-box"><h2>İlk Merhaba</h2><p>Hayat bazen insanın karşısına hiç beklemediği anlarda mucizeler çıkarırmış. Seninle tanıştığım o ilk an, dünyamın ekseninin kaydığını hissetmiştim. Sadece bir gülüşünle, içimdeki tüm karanlık köşelerin aydınlanabileceğini o gün anladım. Sen, hayatımın en güzel "iyi ki"sisin.</p><button class="back-btn" onclick="showPage('home')">← Geri Dön</button></div></section>
 
-function startQuiz() {
-    curQ = 0; score = 0;
-    document.getElementById('quiz-container').style.display = 'block';
-    document.getElementById('quiz-result').style.display = 'none';
-    loadQ();
-}
+    <section id="story2" class="page"><div class="content-box"><h2>Varlığının Hediyesi</h2><p>Seni sevmek, sadece bir duygu değil; her sabah daha iyi bir insan olma çabası benim için. Sesindeki huzur, ellerindeki sıcaklık ve gözlerindeki o sonsuz güven duygusu... Dünyanın tüm karmaşasından kaçıp sığındığım tek liman sensin. Varlığın, bu hayatta bana verilmiş en büyük ve en güzel hediye Nisa'm.</p><button class="back-btn" onclick="showPage('home')">← Geri Dön</button></div></section>
 
-function loadQ() {
-    const q = questions[curQ];
-    document.getElementById('question-text').innerText = `${curQ + 1}. ${q.q}`;
-    const div = document.getElementById('options-buttons');
-    div.innerHTML = '';
-    q.a.forEach((opt, i) => {
-        const btn = document.createElement('button');
-        btn.innerText = opt;
-        btn.className = 'quiz-opt';
-        btn.onclick = () => {
-            if(i === q.c) score++;
-            curQ++;
-            if(curQ < questions.length) loadQ();
-            else finishQuiz();
-        };
-        div.appendChild(btn);
-    });
-}
+    <section id="story3" class="page"><div class="content-box"><h2>Bizim Geleceğimiz</h2><p>Geleceğe baktığımda gördüğüm tek manzara sensin. El ele yürüyeceğimiz yollar, birlikte kuracağımız hayaller ve paylaşacağımız binlerce yeni anı... İyi günde, kötü günde, her düştüğümüzde birbirimize tutunarak kalkacağımızı bilmek en büyük gücüm. Seni, dünden daha çok ama yarından daha az seviyorum.</p><button class="back-btn" onclick="showPage('home')">← Geri Dön</button></div></section>
 
-function finishQuiz() {
-    document.getElementById('quiz-container').style.display = 'none';
-    const res = document.getElementById('quiz-result');
-    res.style.display = 'block';
-    document.getElementById('result-score').innerText = `Skorun: ${score} / ${questions.length}`;
-    document.getElementById('result-message').innerText = score === 5 ? "Vay canına! Beni benden daha iyi tanıyorsun Nisa'm. Seni çok seviyorum! ❤️" : "Beni tanıdığını biliyorum, kalbin bende olduğu sürece gerisi önemli değil! ❤️";
-}
+    <section id="story4" class="page">
+        <div class="content-box">
+            <h2>Bu Hayatta Bir Şansım Varsa O Da Sensin</h2>
+            <p>Seninle ilk tanıştığımda böylesine güzel bir relationship içinde olacağımı asla tahmin etmezdim. Her şey çok sıradan başladı ama sen bana o kadar da sıradan olmadığını, hayatta her zaman iyi şeyler olabileceğini gösterdin. Hayatta her ne kadar kötü şey olursa olsun bana umutla bakmayı öğrettin.</p>
+            <p>Bildiğim her şeyi yeniden doğrusunu gösterdin. Bu hayatta bir şansım varsa o da sensin Nisa'm. Seni çok seviyorum. Umarım bu yaptığımı beğenirsin. Umarım mutlu olursun. Birlikte koca bir ömür geçirmemiz dileğiyle ❤️</p>
+            <button class="back-btn" onclick="showPage('home')">← Geri Dön</button>
+        </div>
+    </section>
+
+    <section id="pet-page" class="page">
+        <div class="content-box" style="text-align: center;">
+            <h2>Senin Minik Kedin 🐾</h2>
+            <p>Nisa, biliyorum çok istiyorsun... Şimdilik bu minik dostumuz senin için burada!</p>
+            <div class="cat-wrapper">
+                <div class="cat">
+                    <div class="cat-ear-l"></div><div class="cat-ear-r"></div>
+                    <div class="cat-head"><div class="cat-eye-l"></div><div class="cat-eye-r"></div><div class="cat-nose"></div></div>
+                    <div class="cat-body"></div><div class="cat-tail"></div>
+                </div>
+            </div>
+            <p><em>Gözlerini kırpıyor ve senin için kuyruk sallıyor!</em></p>
+            <button class="back-btn" onclick="showPage('home')">← Geri Dön</button>
+        </div>
+    </section>
+
+    <section id="game" class="page">
+        <div class="content-box">
+            <h2>Aşk Testi 🎮</h2>
+            <div id="quiz-container"><p id="question-text" style="font-weight:bold; font-size: 1.2rem;"></p><div id="options-buttons"></div></div>
+            <div id="quiz-result" style="display:none; text-align: center;">
+                <h3 id="result-score"></h3>
+                <p id="result-message" style="margin-bottom: 20px;"></p>
+                <button class="back-btn" onclick="showPage('home')">Menüye Dön</button>
+            </div>
+        </div>
+    </section>
+
+    <script src="game.js"></script>
+</body>
+</html>
